@@ -35,6 +35,30 @@ private:
         robomas_package_2::msg::MotorCmdArray out1;
         robomas_package_2::msg::MotorCmd cmd1;
 
+        float cos = msg->axes[0]; //左スティックX
+        float sin = -(msg->axes[1]); //左スティックY
+
+        //とりますべて位置制御(mode = 2)
+
+        //motor1
+        cmd1.id = 1;
+        cmd1.mode = 2;
+        cmd1.value = (-0.5f * cos + 0.866f * sin) * 1000.0f;
+        cout1.cmod.push_back(cmd1);
+
+        //motor2
+        cmd1.id = 2;
+        cmd1.mode = 2;
+        cmd1.value = (-0.5f * cos - 0.866f * sin) * 1000.0f;
+        cout1.cmod.push_back(cmd1);
+
+        //motor3
+        cmd1.id = 1;
+        cmd1.mode = 2;
+        cmd1.value = cos * 1000.0f;
+        cout1.cmod.push_back(cmd1);
+
+/*  
         // --- motor1: 右スティックX（axes[3]） ---
         cmd1.id = 1;
         cmd1.mode = 1;  // SPEED mode
@@ -55,7 +79,7 @@ private:
         out1.cmds.push_back(cmd1);
 
         pub_motor_1_->publish(out1);
-
+*/
         
 
         RCLCPP_INFO(
